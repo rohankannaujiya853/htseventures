@@ -299,8 +299,8 @@
                                             class="hide-menu"> View Pin
                                         </span></a>
                                 </li>
-                                <li class="sidebar-item"><a href="form-checkbox-radio.html" class="sidebar-link"><span
-                                            class="hide-menu"> Pin Generater
+                                <li class="sidebar-item"><a href="{{route('e-pin')}}" class="sidebar-link"><span
+                                            class="hide-menu"> E-Pin Generater
                                         </span></a>
                                 </li>
                                 <li class="sidebar-item"><a href="form-checkbox-radio.html" class="sidebar-link"><span

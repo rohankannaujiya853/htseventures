@@ -33,3 +33,7 @@ Route::get('/dashboard', function () {
 Route::get('/ticketLiat', function () {
     return view('home.Ticketlist');
 })->name('TicketList');
+
+Route::get('/E-pin generate', function () {
+    return view('E-PIN.e-pin');
+})->name('e-pin');
