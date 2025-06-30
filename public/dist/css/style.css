@@ -2596,7 +2596,7 @@ progress {
 }
 
 .form-control-sm {
-  min-height: calc(1.5em + 0.5rem + calc($input-border-width * 2));
+  /* min-height: calc(1.5em + 0.5rem + calc($input-border-width * 2)); */
   padding: 0.25rem 0.5rem;
   font-size: 0.875rem;
   border-radius: 1px;
@@ -2608,7 +2608,7 @@ progress {
 }
 
 .form-control-lg {
-  min-height: calc(1.5em + 1rem + calc($input-border-width * 2));
+  /* min-height: calc(1.5em + 1rem + calc($input-border-width * 2)); */
   padding: 0.5rem 1rem;
   font-size: 1.25rem;
   border-radius: 2px;
@@ -2620,18 +2620,18 @@ progress {
 }
 
 textarea.form-control {
-  min-height: calc(1.5em + 12px + calc($input-border-width * 2));
+  /* min-height: calc(1.5em + 12px + calc($input-border-width * 2)); */
 }
 textarea.form-control-sm {
-  min-height: calc(1.5em + 0.5rem + calc($input-border-width * 2));
+  /* min-height: calc(1.5em + 0.5rem + calc($input-border-width * 2)); */
 }
 textarea.form-control-lg {
-  min-height: calc(1.5em + 1rem + calc($input-border-width * 2));
+  /* min-height: calc(1.5em + 1rem + calc($input-border-width * 2)); */
 }
 
 .form-control-color {
   width: 3rem;
-  height: calc(1.5em + 12px + calc($input-border-width * 2));
+  /* height: calc(1.5em + 12px + calc($input-border-width * 2)); */
   padding: 6px;
 }
 .form-control-color:not(:disabled):not([readonly]) {
@@ -2645,10 +2645,10 @@ textarea.form-control-lg {
   border-radius: 2px;
 }
 .form-control-color.form-control-sm {
-  height: calc(1.5em + 0.5rem + calc($input-border-width * 2));
+  /* height: calc(1.5em + 0.5rem + calc($input-border-width * 2)); */
 }
 .form-control-color.form-control-lg {
-  height: calc(1.5em + 1rem + calc($input-border-width * 2));
+  /* height: calc(1.5em + 1rem + calc($input-border-width * 2)); */
 }
 
 .form-select {
@@ -15941,13 +15941,13 @@ textarea.form-control-lg {
 }
 
 .page-wrapper {
-  background: #f9fbfd;
-  position: relative;
+  /* background: #f9fbfd; */
+  /* position: relative;
   transition: 0.2s ease-in;
   display: none;
   box-shadow: 0px 3px 9px 0px rgba(162, 176, 190, 0.15);
   border-top-left-radius: 5px;
-  border-top-right-radius: 5px;
+  border-top-right-radius: 5px; */
 }
 
 .page-wrapper > .container-fluid, .page-wrapper > .container-sm, .page-wrapper > .container-md, .page-wrapper > .container-lg, .page-wrapper > .container-xl, .page-wrapper > .container-xxl {

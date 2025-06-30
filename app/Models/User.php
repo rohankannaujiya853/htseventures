@@ -20,6 +20,11 @@ class User extends Authenticatable
         'phone',
         'upi',
         'epin',
+        'memberId',
+        'amount',
+        'Lcount',
+        'Rcount',
+         'role', // ✅ Add this line
     ];
 
     protected $hidden = [

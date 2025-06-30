@@ -1,14 +1,14 @@
 @extends('master.layout')
 @section('title','dashboard')
 @section('content')
- <div class="page-wrapper">
+
             <!-- ============================================================== -->
             <!-- Bread crumb and right sidebar toggle -->
             <!-- ============================================================== -->
             <div class="page-breadcrumb">
                 <div class="row">
                     <div class="col-7 align-self-center">
-                        <h3 class="page-title text-truncate text-dark font-weight-medium mb-1">Good Morning Jason!</h3>
+                        <h3 class="page-title text-truncate text-dark font-weight-medium mb-1" >Welcome Back <small id="main_name"> <strong><u style="color: #FF4F70;"> {{ $user->name}}!</u></strong></small></h3>
                         <div class="d-flex align-items-center">
                             <nav aria-label="breadcrumb">
                                 <ol class="breadcrumb m-0 p-0">
@@ -526,6 +526,17 @@
             <!-- End footer -->
             <!-- ============================================================== -->
         </div>
+
+<script>
+    gsap.from("#main_name", {
+         x: 50,            // 50px niche se aayega
+        opacity: 0,
+        duration: 1.2,
+        ease: "power4.out",
+        delay: 0.5        // agar thoda delay chahiye
+    });
+</script>
+
 @endsection
 
 

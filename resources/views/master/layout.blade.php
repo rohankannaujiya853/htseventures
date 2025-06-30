@@ -8,7 +8,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="">
     <meta name="author" content="">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
     <!-- Favicon icon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" />
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600&display=swap" rel="stylesheet">
+
     <link rel="icon" type="image/png" sizes="16x16" href="{{ASSET('assets/images/favicon.png')}}">
     <title>Freedash Template - The Ultimate Multipurpose admin template</title>
     <!-- Custom CSS -->
@@ -17,13 +28,20 @@
     <link href="{{ASSET('assets/extra-libs/jvector/jquery-jvectormap-2.0.2.css')}}" rel="stylesheet" />
     <!-- Custom CSS -->
     <link href="{{ASSET('dist/css/style.min.css')}}" rel="stylesheet">
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-    <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-<![endif]-->
+
 </head>
+<style>
+    .bg-image {
+        background-image: url('"C:\Users\Admin\Downloads\white-elegant-texture-background-style\3433814.jpg"');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        min-height: 100vh;
+        padding: 30px;
+        /* color: #fff; Optional: text color visible on image */
+    }
+</style>
+
 
 <body>
     <!-- ============================================================== -->
@@ -58,12 +76,7 @@
                             <img src="{{ASSET('assets/images/freedashDark.svg')}}" alt="!!!" class="img-fluid">
                         </a>
                     </div>
-                    <!-- ============================================================== -->
-                    <!-- End Logo -->
-                    <!-- ============================================================== -->
-                    <!-- ============================================================== -->
-                    <!-- Toggle which is visible on mobile only -->
-                    <!-- ============================================================== -->
+
                     <a class="topbartoggler d-block d-lg-none waves-effect waves-light" href="javascript:void(0)"
                         data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
                         aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><i
@@ -200,16 +213,14 @@
                                 </form>
                             </a>
                         </li>
-                        <!-- ============================================================== -->
-                        <!-- User profile and search -->
-                        <!-- ============================================================== -->
+
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="javascript:void(0)" data-bs-toggle="dropdown"
                                 aria-haspopup="true" aria-expanded="false">
                                 <img src="{{ASSET('assets/images/users/profile-pic.jpg')}}" alt="user" class="rounded-circle"
                                     width="40">
-                                <span class="ms-2 d-none d-lg-inline-block"><span>Hello,</span> <span
-                                        class="text-dark">Jason Doe</span> <i data-feather="chevron-down"
+                                <span class="ms-2 d-none d-lg-inline-block"> <span
+                                        class="text-dark"> <strong style="color: #FF4F70;"> Bachira !!!</strong></small></span> <i data-feather="chevron-down"
                                         class="svg-icon"></i></span>
                             </a>
                             <div class="dropdown-menu dropdown-menu-end dropdown-menu-right user-dd animated flipInY">
@@ -244,28 +255,23 @@
                                         Profile</a></div>
                             </div>
                         </li>
-                        <!-- ============================================================== -->
-                        <!-- User profile and search -->
-                        <!-- ============================================================== -->
-                    </ul>
+                        </ul>
                 </div>
             </nav>
         </header>
-        <!-- ============================================================== -->
-        <!-- End Topbar header -->
-        <!-- ============================================================== -->
-        <!-- ============================================================== -->
-        <!-- Left Sidebar - style you can find in sidebar.scss  -->
-        <!-- ============================================================== -->
-        <aside class="left-sidebar" data-sidebarbg="skin6">
+
+        {{-- <aside class="left-sidebar" data-sidebarbg="skin6">
             <!-- Sidebar scroll-->
             <div class="scroll-sidebar" data-sidebarbg="skin6">
                 <!-- Sidebar navigation-->
                 <nav class="sidebar-nav">
                     <ul id="sidebarnav">
-                        <li class="sidebar-item"> <a class="sidebar-link sidebar-link" href="{{ route('dashboard') }}"
-                                aria-expanded="false"><i data-feather="home" class="feather-icon"></i><span
-                                    class="hide-menu">Dashboard</span></a></li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link sidebar-link" href="{{ route('dashboard') }}" aria-expanded="false">
+                                <i data-feather="home" class="feather-icon"></i>
+                                <span class="hide-menu">Dashboard </span>
+                            </a>
+                                </li>
                         <li class="list-divider"></li>
                         <li class="nav-small-cap"><span class="hide-menu">Applications</span></li>
 
@@ -274,28 +280,46 @@
                                     class="hide-menu">Ticket List
                                 </span></a>
                         </li>
-                        {{-- <li class="sidebar-item"> <a class="sidebar-link sidebar-link" href="app-chat.html"
-                                aria-expanded="false"><i data-feather="message-square" class="feather-icon"></i><span
-                                    class="hide-menu">Chat</span></a></li>
-                        <li class="sidebar-item"> <a class="sidebar-link sidebar-link" href="app-calendar.html"
-                                aria-expanded="false"><i data-feather="calendar" class="feather-icon"></i><span
-                                    class="hide-menu">Calendar</span></a></li> --}}
+
 
                         <li class="list-divider"></li>
                         <li class="nav-small-cap"><span class="hide-menu">Components</span></li>
                         <li class="sidebar-item"> <a class="sidebar-link has-arrow" href="javascript:void(0)"
-                                aria-expanded="false"><i data-feather="file-text" class="feather-icon"></i><span
-                                    class="hide-menu">E-pin </span></a>
+                                aria-expanded="false"><i data-feather="user" class="feather-icon"></i><span
+                                    class="hide-menu">User Management </span></a>
                             <ul aria-expanded="false" class="collapse  first-level base-level-line">
-                                <li class="sidebar-item"><a href="form-inputs.html" class="sidebar-link"><span
-                                            class="hide-menu"> Pin Requests
+                                <li class="sidebar-item"><a href="{{ route('members.view.all') }}" class="sidebar-link"><span
+                                            class="hide-menu"> View All Member
                                         </span></a>
                                 </li>
-                                <li class="sidebar-item"><a href="form-input-grid.html" class="sidebar-link"><span
-                                            class="hide-menu"> Send Pin
+
+                                <li class="sidebar-item"><a href="{{ route('members.active') }}" class="sidebar-link"><span
+                                            class="hide-menu"> View Active Member
+                                        </span></a>
+                                </li>
+                                <li class="sidebar-item"><a href="{{ route('members.inactive') }}" class="sidebar-link"><span
+                                            class="hide-menu"> View Inactive Member
                                         </span></a>
                                 </li>
                                 <li class="sidebar-item"><a href="form-checkbox-radio.html" class="sidebar-link"><span
+                                            class="hide-menu"> Block User History
+                                        </span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="sidebar-item"> <a class="sidebar-link has-arrow" href="javascript:void(0)"
+                                aria-expanded="false"><i data-feather="file-text" class="feather-icon"></i><span
+                                    class="hide-menu">E-pin </span></a>
+                            <ul aria-expanded="false" class="collapse  first-level base-level-line">
+                                <li class="sidebar-item"><a href="{{  route('pin.request.form') }}" class="sidebar-link"><span
+                                            class="hide-menu"> Pin Requests
+                                        </span></a>
+                                </li>
+                                <li class="sidebar-item"><a href="{{ route('admin.pin.request.list') }}" class="sidebar-link"><span
+                                            class="hide-menu">Show Pin Request
+                                        </span></a>
+                                </li>
+                                <li class="sidebar-item"><a href="{{ route('pin.transaction.index') }}" class="sidebar-link"><span
                                             class="hide-menu"> View Pin
                                         </span></a>
                                 </li>
@@ -327,19 +351,7 @@
                                         </span></a>
                                     </li>
 
-                                    {{-- <li class="sidebar-item"><a href="table-layout-coloured.html" class="sidebar-link"><span
-                                        class="hide-menu">
-                                    Coloured
-                                    Table Layout
-                                        </span></a>
-                                </li>
-                                <li class="sidebar-item"><a href="table-datatable-basic.html" class="sidebar-link"><span
-                                            class="hide-menu">
-                                            Basic
-                                            Datatables
-                                            Layout
-                                        </span></a>
-                                    </li> --}}
+
                             </ul>
 
                         </li>
@@ -356,37 +368,7 @@
                                 </li>
                                 <li class="sidebar-item"><a href="ui-tab.html" class="sidebar-link"><span
                                             class="hide-menu"> Bank Details </span></a></li>
-                                {{-- <li class="sidebar-item"><a href="ui-tooltip-popover.html" class="sidebar-link"><span
-                                            class="hide-menu"> Tooltip &
-                                            Popover</span></a></li>
-                                <li class="sidebar-item"><a href="ui-notification.html" class="sidebar-link"><span
-                                    class="hide-menu">Notification</span></a></li>
-                                    <li class="sidebar-item"><a href="ui-progressbar.html" class="sidebar-link"><span
-                                        class="hide-menu">Progressbar</span></a></li>
-                                        <li class="sidebar-item"><a href="ui-typography.html" class="sidebar-link"><span
-                                            class="hide-menu">Typography</span></a></li>
-                                            <li class="sidebar-item"><a href="ui-bootstrap.html" class="sidebar-link"><span
-                                                class="hide-menu">Bootstrap
-                                                UI</span></a></li>
-                                                <li class="sidebar-item"><a href="ui-breadcrumb.html" class="sidebar-link"><span
-                                                    class="hide-menu">Breadcrumb</span></a></li>
-                                                    <li class="sidebar-item"><a href="ui-list-media.html" class="sidebar-link"><span
-                                                        class="hide-menu">List
-                                                        Media</span></a></li>
-                                                        <li class="sidebar-item"><a href="ui-grid.html" class="sidebar-link"><span
-                                                            class="hide-menu"> Grid </span></a></li>
-                                                            <li class="sidebar-item"><a href="ui-carousel.html" class="sidebar-link"><span
-                                                                class="hide-menu">
-                                                                Carousel</span></a></li>
-                                                                <li class="sidebar-item"><a href="ui-scrollspy.html" class="sidebar-link"><span
-                                            class="hide-menu">
-                                            Scrollspy</span></a></li>
-                                            <li class="sidebar-item"><a href="ui-toasts.html" class="sidebar-link"><span
-                                                class="hide-menu"> Toasts</span></a>
-                                            </li>
-                                            <li class="sidebar-item"><a href="ui-spinner.html" class="sidebar-link"><span
-                                                class="hide-menu"> Spinner </span></a>
-                                            </li> --}}
+
                                         </ul>
                                     </li>
                                 <li class="sidebar-item"> <a class="sidebar-link has-arrow" href="javascript:void(0)"
@@ -401,122 +383,274 @@
                                                     class="hide-menu"> Support Tickets
                                                 </span></a>
                                         </li>
-                                        {{-- <li class="sidebar-item"><a href="chart-knob.html" class="sidebar-link"><span
-                                                    class="hide-menu">
-                                                    Knob Chart
-                                                </span></a>
-                                        </li> --}}
+
                                     </ul>
                                 </li>
-                        {{-- <li class="list-divider"></li>
-                        <li class="nav-small-cap"><span class="hide-menu">Authentication</span></li>
 
-                        <li class="sidebar-item"> <a class="sidebar-link sidebar-link" href="authentication-login1.html"
-                                aria-expanded="false"><i data-feather="lock" class="feather-icon"></i><span
-                                    class="hide-menu">Login
-                                </span></a>
-                        </li>
-                        <li class="sidebar-item"> <a class="sidebar-link sidebar-link"
-                                href="authentication-register1.html" aria-expanded="false"><i data-feather="lock"
-                                    class="feather-icon"></i><span class="hide-menu">Register
-                                </span></a>
-                        </li>
-
-                        <li class="sidebar-item"> <a class="sidebar-link has-arrow" href="javascript:void(0)"
-                                aria-expanded="false"><i data-feather="feather" class="feather-icon"></i><span
-                                    class="hide-menu">Icons
-                                </span></a>
-                            <ul aria-expanded="false" class="collapse first-level base-level-line">
-                                <li class="sidebar-item"><a href="icon-fontawesome.html" class="sidebar-link"><span
-                                            class="hide-menu"> Fontawesome Icons </span></a></li>
-
-                                <li class="sidebar-item"><a href="icon-simple-lineicon.html" class="sidebar-link"><span
-                                            class="hide-menu"> Simple Line Icons </span></a></li>
-                            </ul>
-                        </li> --}}
 
 
 
                         <li class="list-divider"></li>
                         <li class="nav-small-cap"><span class="hide-menu">Extra</span></li>
-                         <li class="sidebar-item"> <a class="sidebar-link sidebar-link" href="ui-cards.html"
+                         <li class="sidebar-item"> <a class="sidebar-link sidebar-link" href="{{ route('change-password') }}"
                                         aria-expanded="false"><i data-feather="lock" class="fa fa-password"> </i><span
                                         class="hide-menu">Change Password
                                     </span></a>
                                 </li>
 
                         <li class="sidebar-item"> <!-- 🔒 Hidden Logout Form -->
-<form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-    @csrf
-</form>
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                            @csrf
+                        </form>
 
 
-<!-- 🔗 Logout Link (NO STYLING CHANGE) -->
-<a class="sidebar-link sidebar-link" href="#"
-   onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
-   aria-expanded="false">
-    <i data-feather="log-out" class="feather-icon"></i>
-    <span class="hide-menu">Logout</span>
-</a>
-</li>
-                                {{-- <li class="sidebar-item"> <a class="sidebar-link has-arrow" href="javascript:void(0)"
-                                        aria-expanded="false"><i data-feather="crosshair" class="feather-icon"></i><span
-                                            class="hide-menu">Multi
-                                            level
-                                            dd</span></a>
-                                    <ul aria-expanded="false" class="collapse first-level base-level-line">
-                                        <li class="sidebar-item"><a href="javascript:void(0)" class="sidebar-link"><span
-                                                    class="hide-menu"> item 1.1</span></a>
-                                        </li>
-                                        <li class="sidebar-item"><a href="javascript:void(0)" class="sidebar-link"><span
-                                                    class="hide-menu"> item 1.2</span></a>
-                                        </li>
-                                        <li class="sidebar-item"> <a class="has-arrow sidebar-link" href="javascript:void(0)"
-                                                aria-expanded="false"><span class="hide-menu">Menu 1.3</span></a>
-                                            <ul aria-expanded="false" class="collapse second-level base-level-line">
-                                                <li class="sidebar-item"><a href="javascript:void(0)" class="sidebar-link"><span
-                                                            class="hide-menu"> item
-                                                            1.3.1</span></a></li>
-                                                <li class="sidebar-item"><a href="javascript:void(0)" class="sidebar-link"><span
-                                                            class="hide-menu"> item
-                                                            1.3.2</span></a></li>
-                                                <li class="sidebar-item"><a href="javascript:void(0)" class="sidebar-link"><span
-                                                            class="hide-menu"> item
-                                                            1.3.3</span></a></li>
-                                                <li class="sidebar-item"><a href="javascript:void(0)" class="sidebar-link"><span
-                                                            class="hide-menu"> item
-                                                            1.3.4</span></a></li>
-                                            </ul>
-                                        </li>
-                                        <li class="sidebar-item"><a href="javascript:void(0)" class="sidebar-link"><span
-                                                    class="hide-menu"> item
-                                                    1.4</span></a></li>
-                                    </ul>
-                                </li> --}}
+                        <!-- 🔗 Logout Link (NO STYLING CHANGE) -->
+                        <a class="sidebar-link sidebar-link" href="#"
+                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                        aria-expanded="false">
+                            <i data-feather="log-out" class="feather-icon"></i>
+                            <span class="hide-menu">Logout</span>
+                        </a>
+                        </li>
                     </ul>
                 </nav>
-                <!-- End Sidebar navigation -->
             </div>
-            <!-- End Sidebar scroll-->
+
+        </aside> --}}
+
+        <aside class="left-sidebar" data-sidebarbg="skin6">
+            <!-- Sidebar scroll-->
+            <div class="scroll-sidebar" data-sidebarbg="skin6">
+                <!-- Sidebar navigation-->
+                <nav class="sidebar-nav">
+                    <ul id="sidebarnav">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link sidebar-link" href="{{ route('dashboard') }}" aria-expanded="false">
+                                <i data-feather="home" class="feather-icon"></i>
+                                <span class="hide-menu">Dashboard </span>
+                            </a>
+                                </li>
+                        <li class="list-divider"></li>
+                        <li class="nav-small-cap"><span class="hide-menu">Applications</span></li>
+
+                        <li class="sidebar-item"> <a class="sidebar-link" href="{{ route('TicketList') }}"
+                                aria-expanded="false"><i data-feather="tag" class="feather-icon"></i><span
+                                    class="hide-menu">Ticket List
+                                </span></a>
+                        </li>
+
+
+                        <li class="list-divider"></li>
+                        <li class="nav-small-cap"><span class="hide-menu">Components</span></li>
+
+                        {{-- User Management - Only Admin Can See --}}
+                        @if(auth()->user()->role == 'admin' || auth()->user()->is_admin == 1)
+                        <li class="sidebar-item"> <a class="sidebar-link has-arrow" href="javascript:void(0)"
+                                aria-expanded="false"><i data-feather="user" class="feather-icon"></i><span
+                                    class="hide-menu">User Management </span></a>
+                            <ul aria-expanded="false" class="collapse  first-level base-level-line">
+                                <li class="sidebar-item"><a href="{{ route('members.view.all') }}" class="sidebar-link"><span
+                                            class="hide-menu"> View All Member
+                                        </span></a>
+                                </li>
+
+                                <li class="sidebar-item"><a href="{{ route('members.active') }}" class="sidebar-link"><span
+                                            class="hide-menu"> View Active Member
+                                        </span></a>
+                                </li>
+                                <li class="sidebar-item"><a href="{{ route('members.inactive') }}" class="sidebar-link"><span
+                                            class="hide-menu"> View Inactive Member
+                                        </span></a>
+                                </li>
+                                <li class="sidebar-item"><a href="form-checkbox-radio.html" class="sidebar-link"><span
+                                            class="hide-menu"> Block User History
+                                        </span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        @endif
+
+                        {{-- <li class="sidebar-item"> <a class="sidebar-link has-arrow" href="javascript:void(0)"
+                                aria-expanded="false"><i data-feather="file-text" class="feather-icon"></i><span
+                                    class="hide-menu">E-pin </span></a>
+                            <ul aria-expanded="false" class="collapse  first-level base-level-line">
+                                @if(auth()->user()->role == 'member' || auth()->user()->is_member == 0)
+                                <li class="sidebar-item"><a href="{{  route('pin.request.form') }}" class="sidebar-link"><span
+                                            class="hide-menu"> Pin Requests
+                                        </span></a>
+                                </li>
+                                @endif
+
+                                @if(auth()->user()->role == 'admin' || auth()->user()->is_admin == 1)
+                                <li class="sidebar-item"><a href="{{ route('admin.pin.request.list') }}" class="sidebar-link"><span
+                                            class="hide-menu">Show Pin Request
+                                        </span></a>
+                                </li>
+                                @endif
+
+                                <li class="sidebar-item"><a href="{{ route('pin.transaction.index') }}" class="sidebar-link"><span
+                                            class="hide-menu"> View Pin
+                                        </span></a>
+                                </li>
+
+
+                                @if(auth()->user()->role == 'admin' || auth()->user()->is_admin == 1)
+                                <li class="sidebar-item"><a href="{{route('e-pin')}}" class="sidebar-link"><span
+                                            class="hide-menu"> E-Pin Generater
+                                        </span></a>
+                                </li>
+                                @endif
+
+                                <li class="sidebar-item"><a href="form-checkbox-radio.html" class="sidebar-link"><span
+                                            class="hide-menu"> Payment Details Update
+                                        </span></a>
+                                </li>
+                            </ul>
+                        </li> --}}
+
+
+                        @php
+                        $user = auth()->user();
+                        @endphp
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow" href="javascript:void(0)" aria-expanded="false">
+                                <i data-feather="file-text" class="feather-icon"></i>
+                                <span class="hide-menu">E-pin</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level base-level-line">
+
+                                {{-- ✅ Pin Request - Only for Member --}}
+                                @if($user->role === 'member')
+                                    <li class="sidebar-item">
+                                        <a href="{{ route('pin.request.form') }}" class="sidebar-link">
+                                            <span class="hide-menu">Pin Requests</span>
+                                        </a>
+                                    </li>
+                                @endif
+
+                                {{-- ✅ Show Pin Request - Only Admin --}}
+                                @if($user->role === 'admin')
+                                    <li class="sidebar-item">
+                                        <a href="{{ route('admin.pin.request.list') }}" class="sidebar-link">
+                                            <span class="hide-menu">Show Pin Request</span>
+                                        </a>
+                                    </li>
+                                @endif
+
+                                {{-- ✅ View Pin - Common for all --}}
+                                <li class="sidebar-item">
+                                    <a href="{{ route('pin.transaction.index') }}" class="sidebar-link">
+                                        <span class="hide-menu">View Pin</span>
+                                    </a>
+                                </li>
+
+                                {{-- ✅ E-Pin Generator - Only Admin --}}
+                                @if($user->role === 'admin')
+                                    <li class="sidebar-item">
+                                        <a href="{{ route('e-pin') }}" class="sidebar-link">
+                                            <span class="hide-menu">E-Pin Generator</span>
+                                        </a>
+                                    </li>
+                                @endif
+
+                                {{-- ✅ Payment Details Update - Common --}}
+                                <li class="sidebar-item">
+                                    <a href="form-checkbox-radio.html" class="sidebar-link">
+                                        <span class="hide-menu">Payment Details Update</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="sidebar-item"> <a class="sidebar-link has-arrow" href="javascript:void(0)"
+                                aria-expanded="false"><i data-feather="grid" class="feather-icon"></i><span
+                                    class="hide-menu">Team Manager </span></a>
+                            <ul aria-expanded="false" class="collapse  first-level base-level-line">
+                                <li class="sidebar-item"><a href="table-basic.html" class="sidebar-link"><span
+                                            class="hide-menu">My Direct
+                                        </span></a>
+                                </li>
+                                <li class="sidebar-item"><a href="table-dark-basic.html" class="sidebar-link"><span
+                                            class="hide-menu"> Level Team
+                                        </span></a>
+                                </li>
+                                <li class="sidebar-item"><a href="table-sizing.html" class="sidebar-link"><span
+                                            class="hide-menu">
+                                            Autopool Team
+                                        </span></a>
+                                    </li>
+
+
+                            </ul>
+
+                        </li>
+                            <li class="sidebar-item"> <a class="sidebar-link has-arrow" href="javascript:void(0)"
+                            aria-expanded="false"><i data-feather="settings" class="feather-icon"></i><span
+                            class="hide-menu">Setting </span></a>
+                            <ul aria-expanded="false" class="collapse  first-level base-level-line">
+                                <li class="sidebar-item"><a href="ui-buttons.html" class="sidebar-link"><span
+                                            class="hide-menu">  Popup Update
+                                        </span></a>
+                                </li>
+                                <li class="sidebar-item"><a href="ui-modals.html" class="sidebar-link"><span
+                                            class="hide-menu"> Link Distribution </span></a>
+                                </li>
+                                <li class="sidebar-item"><a href="ui-tab.html" class="sidebar-link"><span
+                                            class="hide-menu"> Bank Details </span></a></li>
+
+                                        </ul>
+                                    </li>
+                                <li class="sidebar-item"> <a class="sidebar-link has-arrow" href="javascript:void(0)"
+                                        aria-expanded="false"><i data-feather="help-circle" class="feather-icon"></i><span
+                                            class="hide-menu">Support </span></a>
+                                    <ul aria-expanded="false" class="collapse  first-level base-level-line">
+                                        <li class="sidebar-item"><a href="chart-morris.html" class="sidebar-link"><span
+                                                    class="hide-menu"> New Tickets
+                                                </span></a>
+                                        </li>
+                                        <li class="sidebar-item"><a href="chart-chart-js.html" class="sidebar-link"><span
+                                                    class="hide-menu"> Support Tickets
+                                                </span></a>
+                                        </li>
+
+                                    </ul>
+                                </li>
+
+
+
+
+                        <li class="list-divider"></li>
+                        <li class="nav-small-cap"><span class="hide-menu">Extra</span></li>
+                         <li class="sidebar-item"> <a class="sidebar-link sidebar-link" href="{{ route('change-password') }}"
+                                        aria-expanded="false"><i data-feather="lock" class="fa fa-password"> </i><span
+                                        class="hide-menu">Change Password
+                                    </span></a>
+                                </li>
+
+                        <li class="sidebar-item"> <!-- 🔒 Hidden Logout Form -->
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                            @csrf
+                        </form>
+
+
+                        <!-- 🔗 Logout Link (NO STYLING CHANGE) -->
+                        <a class="sidebar-link sidebar-link" href="#"
+                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                        aria-expanded="false">
+                            <i data-feather="log-out" class="feather-icon"></i>
+                            <span class="hide-menu">Logout</span>
+                        </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
         </aside>
-        <!-- ============================================================== -->
-        <!-- End Left Sidebar - style you can find in sidebar.scss  -->
-        <!-- ============================================================== -->
-        <!-- ============================================================== -->
-        <!-- Page wrapper  -->
-        <!-- ============================================================== -->
+
+    <div class="page-wrapper  bg-image" style="background-image: url({{ASSET('assets/images/backgrounds/back00.jpg')}});">
        @yield('content')
-        <!-- ============================================================== -->
-        <!-- End Page wrapper  -->
-        <!-- ============================================================== -->
     </div>
-    <!-- ============================================================== -->
-    <!-- End Wrapper -->
-    <!-- ============================================================== -->
-    <!-- End Wrapper -->
-    <!-- ============================================================== -->
-    <!-- All Jquery -->
-    <!-- ============================================================== -->
     <script src="{{ASSET('assets/libs/jquery/dist/jquery.min.js')}}"></script>
     <script src="{{ASSET('assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js')}}"></script>
     <!-- apps -->
