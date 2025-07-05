@@ -9,5 +9,14 @@ class PinRequest extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['member_id', 'name', 'quantity', 'message', 'status'];
+protected $fillable = [
+    'member_id',
+    'name',
+    'quantity',
+    'amount',
+    'transaction_id',
+    'screenshot',
+    'message',
+    'status',
+];
 }

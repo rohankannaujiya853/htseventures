@@ -5,8 +5,14 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MemberController;
 use App\Models\User;
 use App\Models\Epin;
+use App\Models\PinRequest;
+use Illuminate\Validation\ValidationException;
+use Exception;
+use Illuminate\Support\Facades\Log;
+
 
 class EpinController extends Controller
 {
@@ -15,6 +21,21 @@ class EpinController extends Controller
         $user = Auth::user(); // Logged-in user (optional use)
         return view('E-PIN.e-pin', compact('user'));
     }
+//     public function index()
+// {
+//     $authUser = Auth::user();
+
+//     // dd($authUser);
+
+//     // 🔐 Admin के लिए सभी users भेजो (dropdown/select में इस्तेमाल कर सकते हो)
+//     if ($authUser->role === 'admin') {
+//         $allUsers = User::all(); // सभी members
+//         return view('E-PIN.e-pin', compact('authUser', 'allUsers'));
+//     }
+
+//     // 🔐 Member के लिए सिर्फ खुद का data
+//     return view('E-PIN.e-pin', compact('authUser'));
+// }
 
     // public function getMemberName($memberId)
     // {
@@ -25,10 +46,11 @@ class EpinController extends Controller
     // }
 
 
-    public function store(Request $request)
+   
+public function store(Request $request)
 {
     try {
-        // Validate the request
+        // ✅ Validate the request
         $request->validate([
             'epins' => 'required|array',
             'epins.*.epin_number' => 'required|string',
@@ -39,23 +61,37 @@ class EpinController extends Controller
 
         $epins = $request->input('epins', []);
         $savedCount = 0;
+        $memberId = null;
 
         foreach ($epins as $epin) {
-            // Check if e-pin already exists
+            // Store memberId for status update
+            $memberId = $epin['memberId'];
+
+            // ✅ Check if e-pin already exists
             $existingEpin = Epin::where('epin_number', $epin['epin_number'])->first();
 
             if (!$existingEpin) {
                 Epin::create([
                     'epin_number' => $epin['epin_number'],
                     'price' => (int) $epin['price'],
-                    'status' => $epin['status'], // Store as string, not boolean
+                    'status' => $epin['status'],
                     'user_id' => $epin['memberId'],
-                    // 'total_pin' => $epin['total_pin'],
-                    // 'total_pin_used' => $epin['total_pin_used'],
                     'memberId' => $epin['memberId'],
-
                 ]);
                 $savedCount++;
+            }
+        }
+
+        // ✅ After saving all E-PINs, update the related pin request status
+        if ($memberId) {
+            $latestRequest = PinRequest::where('member_id', $memberId)
+                ->where('status', 'pending')
+                ->latest()
+                ->first();
+
+            if ($latestRequest) {
+                $latestRequest->status = 'sent';
+                $latestRequest->save();
             }
         }
 
@@ -70,6 +106,7 @@ class EpinController extends Controller
             'message' => 'Validation failed!',
             'errors' => $e->errors()
         ], 422);
+
     } catch (Exception $e) {
         Log::error('E-PIN Store Error: ' . $e->getMessage());
 
@@ -120,29 +157,55 @@ public function viewByUser($userId)
 
 
 
-    //  public function index2()
-    // {
-    //     $user = User::all();
-    //    $epin = Epin::latest()->get();
-    //     return view('E-PIN.epin_member_view', compact('epin','user'));
-    // }
+
+
+
+
+//     public function index2()
+// {
+//     $epins = Epin::all();
+//     $users = User::all();
+
+//     // Group epins by user_id
+//     $grouped = $epins->groupBy('user_id')->map(function ($group) {
+//         return [
+//             'user_id' => $group->first()->user_id,
+//             'total_pin' => $group->count(),
+//             'price' => $group->sum('price'),
+//             'created_at' => $group->sortByDesc('created_at')->first()->created_at,
+//             // 'remark' => $group->last()->remark ?? null,
+//             'used_count' => $group->where('status', 'used')->count(),
+//             'unused_count' => $group->where('status', 'un-used')->count(),
+//             'flushed_count' => $group->where('status', 'flushed')->count(),
+//             'transferred_count' => $group->where('status', 'transferred')->count(),
+//         ];
+//     });
+
+//     return view('E-PIN.epin_member_view', [
+//         'epins' => $grouped,
+//         'users' => $users
+//     ]);
+// }
 
 
 
 
 
-    //  public function index2()
-    // {
-    //     $users = User::all();       // All users
-    //     $epins = Epin::latest()->get(); // All E-PIN records
-
-    //     return view('E-PIN.epin_member_view', compact('epins', 'users'));
-    // }
-
-    public function index2()
+public function index2()
 {
-    $epins = Epin::all();
-    $users = User::all();
+    $authUser = Auth::user();
+
+    // dd($authUser->memberId);
+
+    if ($authUser->role === 'admin') {
+        // 🔐 Admin: सभी users का data
+        $epins = Epin::all();
+        $users = User::all();
+    } else {
+        // 👤 Member: सिर्फ अपना data
+        $epins = Epin::where('user_id', $authUser->memberId)->get();
+        $users = collect([$authUser]); // सिर्फ current user का info
+    }
 
     // Group epins by user_id
     $grouped = $epins->groupBy('user_id')->map(function ($group) {
@@ -151,7 +214,6 @@ public function viewByUser($userId)
             'total_pin' => $group->count(),
             'price' => $group->sum('price'),
             'created_at' => $group->sortByDesc('created_at')->first()->created_at,
-            // 'remark' => $group->last()->remark ?? null,
             'used_count' => $group->where('status', 'used')->count(),
             'unused_count' => $group->where('status', 'un-used')->count(),
             'flushed_count' => $group->where('status', 'flushed')->count(),
@@ -214,40 +276,6 @@ public function update(Request $request, $userId)
 
 
 
-
-// public function editTransfer($user_id)
-// {
-//     $epins = Epin::where('user_id', $user_id)->where('status', 'un-used')->get();
-//     $availableCount = $epins->count();
-//     return view('E-PIN.epin_transfer_edit', compact('user_id', 'availableCount'));
-// }
-
-// public function updateTransfer(Request $request, $user_id)
-// {
-//     $request->validate([
-//         'receiver_id' => 'required|string',
-//         'transfer_count' => 'required|integer|min:1',
-//         'admin_remark' => 'required|string',
-//     ]);
-
-//     $senderEpins = Epin::where('user_id', $user_id)
-//                     ->where('status', 'un-used')
-//                     ->take($request->transfer_count)
-//                     ->get();
-
-//     if ($senderEpins->count() < $request->transfer_count) {
-//         return back()->with('error', 'Not enough un-used pins available.');
-//     }
-
-//     foreach ($senderEpins as $epin) {
-//         $epin->update([
-//             'user_id' => $request->receiver_id,
-//             'remark' => $request->admin_remark,
-//         ]);
-//     }
-
-//     return redirect()->route('pin.transaction.index')->with('success', 'Pins transferred successfully!');
-// }
 
 
 

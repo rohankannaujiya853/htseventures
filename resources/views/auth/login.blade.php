@@ -125,7 +125,7 @@
 
       <div class="form-group">
         <span class="emoji-icon">👤</span>
-        <input type="text" name="email" class="form-control" placeholder="Enter Email" value="{{ old('email') }}" required>
+        <input type="text" name="memberId" class="form-control" placeholder="Enter Member ID" value="{{ old('memberId') }}" required>
       </div>
 
       <div class="form-group">

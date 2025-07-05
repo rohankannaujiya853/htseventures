@@ -1,4 +1,4 @@
-{{-- @extends('master.layout')
+@extends('master.layout')
 @section('title', 'User E-PINs')
 @section('content')
 
@@ -49,8 +49,8 @@
     </div>
 </div>
 
-@endsection --}}
-
+@endsection
+{{--
 @extends('master.layout')
 @section('title', 'User E-PINs')
 @section('content')
@@ -212,4 +212,4 @@ $(document).ready(function() {
     }, 5000);
 });
 </script>
-@endpush
+@endpush --}}

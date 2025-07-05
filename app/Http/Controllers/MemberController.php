@@ -46,4 +46,64 @@ class MemberController extends Controller
 
         return response()->json($members);
     }
+    public function update(Request $request, $id)
+{
+    // Validation
+    $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email',
+        'phone' => 'required|string|max:15',
+        'status' => 'required|in:active,inactive',
+
+        // KYC fields can be optional
+        'nominee_name' => 'nullable|string',
+        'relation' => 'nullable|string',
+        'account_holder_name' => 'nullable|string',
+        'account_number' => 'nullable|string',
+        'ifsc_code' => 'nullable|string',
+        'bank_name' => 'nullable|string',
+        'branch_name' => 'nullable|string',
+        'aadhaar_number' => 'nullable|string',
+        'pan_number' => 'nullable|string',
+    ]);
+
+    // Member update
+    $member = User::findOrFail($id);
+    $member->name = $request->name;
+    $member->email = $request->email;
+    $member->phone = $request->phone;
+    $member->status = $request->status;
+    $member->save();
+
+    // KYC update or create
+    $member->kyc()->updateOrCreate(
+        ['user_id' => $member->id],
+        [
+            'nominee_name' => $request->nominee_name,
+            'relation' => $request->relation,
+            'account_holder_name' => $request->account_holder_name,
+            'account_number' => $request->account_number,
+            'ifsc_code' => $request->ifsc_code,
+            'bank_name' => $request->bank_name,
+            'branch_name' => $request->branch_name,
+            'aadhaar_number' => $request->aadhaar_number,
+            'pan_number' => $request->pan_number,
+        ]
+    );
+
+return redirect()->route('members.view.all')->with('success', 'Member updated successfully.');
+// ya
+return redirect()->back()->with('error', 'Something went wrong.');
+}
+
+public function edit($id)
+{
+    // Find the member
+    $member = User::with('kyc')->findOrFail($id);
+
+    // Return edit view
+    return view('user_member.member_edit', compact('member'));
+}
+
+
 }

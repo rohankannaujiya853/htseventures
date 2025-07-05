@@ -188,13 +188,13 @@
                             {{ \Carbon\Carbon::parse($txn['created_at'])->format('d-m-Y h:i:s') }}
                         </td>
                         <td>
-                            
-                           
+
+
                              <a href="{{ route('epin.transfer.edit', $txn['user_id']) }}">
                                 <button class="btn btn-info btn-sm">Transfer Pin</button>
                             </a>
-                            
-          
+
+
 
                         </td>
                         <td>
@@ -276,9 +276,9 @@
                         <td>
                             <form action="{{ route('epin.transfer.edit', $txn['user_id']) }}">
                                 @csrf
-                               
+
                                 <button class="btn btn-info btn-sm">Transfer Pin</button>
-                            
+
                             </form>
                         </td>
                         <td>
@@ -292,6 +292,7 @@
                                 <button class="btn btn-success">More</button>
                             </a>
                         </td>
+
                     </tr>
                 @empty
                     <tr><td colspan="9">No transactions found.</td></tr>
@@ -301,7 +302,6 @@
     </div>
 </div>
 
-{{-- ✅ Auto-Hide Message Script --}}
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         const alerts = document.querySelectorAll('.fade-message');

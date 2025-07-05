@@ -11,22 +11,27 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
 
+             $table->string('SponsorId')->nullable();
+            $table->string('SponsorIdname')->nullable();
+               $table->string('memberId')->unique(); // Unique member ID
             $table->string('name');
             $table->string('email')->nullable(); // ✅ Email NOT unique now
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
 
-            $table->string('SponsorId')->nullable();
-            $table->string('SponsorIdname')->nullable();
+           
             $table->string('country')->nullable();
             $table->string('phone')->nullable();
             $table->string('upi')->nullable();
             $table->string('epin')->nullable();
-            $table->string('memberId')->unique(); // Unique member ID
+         
 
             $table->decimal('amount', 8, 2)->default(0);
+
             $table->integer('Lcount')->default(0);
             $table->integer('Rcount')->default(0);
+            $table->string('upline')->nullable();
+
             $table->string('status')->default('inactive'); // ✅ Status now has a default value inactive
 
             $table->rememberToken();

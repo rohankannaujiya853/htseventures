@@ -345,7 +345,7 @@ label { font-weight: 500; color: #3b3b5c; }
             <th>User Id</th>
             <th>Used Member</th>
             <th>Login Member</th>
-            <th>Date of Use</th>
+            <th>Date of end </th>
           </tr>
         </thead>
         <tbody id="epinBody"></tbody>
@@ -484,6 +484,7 @@ label { font-weight: 500; color: #3b3b5c; }
         document.getElementById("memberName").value = "";
         generatedEpins = [];
         $('#submitPinsBtn').prop('disabled', false).text('Submit All');
+        window.location.href = "{{ route('admin.pin.request.list') }}";//redirect
       },
       error: function (xhr) {
         alert("Error saving E-PINs: " + (xhr.responseJSON?.message || 'Unknown error'));

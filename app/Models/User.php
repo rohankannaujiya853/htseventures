@@ -21,6 +21,8 @@ class User extends Authenticatable
         'upi',
         'epin',
         'memberId',
+        'side',
+        'upline',
         'amount',
         'Lcount',
         'Rcount',
@@ -41,5 +43,12 @@ class User extends Authenticatable
             'Lcount' => 'integer',
             'Rcount' => 'integer',
         ];
+    }
+
+
+    // ✅ Yeh method add karo
+    public function kyc()
+    {
+        return $this->hasOne(Kyc::class, 'user_id');
     }
 }
