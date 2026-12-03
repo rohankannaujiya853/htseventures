@@ -57,7 +57,7 @@
   }
 </style>
 
-<div class="container" style="color: #111; padding: 20px; margin-top: 50px; margin-bottom: 50px; border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);">
+<div class="container p-0" style="color: #111; padding: 20px; margin-top: 50px; margin-bottom: 50px; border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);">
   <div class="form-container" id="formBox">
 
   <!-- ✅ Back to Dashboard Icon at top-right -->

@@ -19,6 +19,16 @@
 /storage/*.key
 /storage/pail
 /vendor
+/storage/framework/views
+/storage/framework/cache
+/storage/framework/sessions
+/storage/logs
+/storage/app/public
+/storage/app/private
+/storage/app/demo-test-manifest.json
+/public/uploads
+/public/screenshots
+*.zip
 Homestead.json
 Homestead.yaml
 Thumbs.db

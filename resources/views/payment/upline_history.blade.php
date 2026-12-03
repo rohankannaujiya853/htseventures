@@ -1,43 +1,3 @@
-{{--  @extends('master.layout')
-@section('title', 'Payment History')
-
-@section('content')
-<div class="container py-5">
-    <h3 class="text-center text-primary mb-4">🧾 Payment History</h3>
-
-    <table class="table table-bordered table-striped">
-        <thead class="bg-dark text-white">
-            <tr>
-                <th>#</th>
-                <th>To</th>
-                <th>Txn ID</th>
-                <th>Amount</th>
-                <th>Screenshot</th>
-                <th>Date</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($payments as $payment)
-                <tr>
-                    <td>{{ $loop->iteration }}</td>
-                    <td>{{ $payment->referral_number }}</td>
-                    <td>{{ $payment->transaction_id }}</td>
-                    <td>₹{{ $payment->amount }}</td>
-                    <td>
-                        @if($payment->screenshot)
-                            <a href="{{ asset('storage/' . $payment->screenshot) }}" target="_blank">View</a>
-                        @else
-                            N/A
-                        @endif
-                    </td>
-                    <td>{{ $payment->created_at->format('d-m-Y') }}</td>
-                </tr>
-            @endforeach
-        </tbody>
-    </table>
-</div>
-@endsection  --}}
-
 
 @extends('master.layout')
 @section('title', 'Upline Payment History')
@@ -48,7 +8,7 @@
 @endphp
 
 @if($user->role === 'member')
-<div class="container py-5">
+<div class="container  p-0 py-5">
     <div class="text-center mb-4">
         <h2 class="fw-bold text-success">📈 Upline Payment History</h2>
         <p class="text-muted">These are your payments made to your upline.</p>
@@ -69,6 +29,7 @@
                     <th>Screenshot</th>
                     <th>Status</th>
                     <th>Date</th>
+                    <th>Details</th>
                 </tr>
             </thead>
             <tbody class="text-center">
@@ -81,7 +42,7 @@
                         <td class="fw-bold text-success">₹{{ number_format($payment->amount, 2) }}</td>
                         <td>
                             @if($payment->screenshot)
-                                <a href="{{ asset('storage/' . $payment->screenshot) }}" target="_blank">View</a>
+                                <a href="{{ asset('storage/' . $payment->screenshot) }}" target="_blank">Slip</a>
                             @else
                                 N/A
                             @endif
@@ -94,11 +55,24 @@
                             @endif
                         </td>
                         <td>{{ $payment->created_at->format('d M Y, h:i A') }}</td>
+                        <td>
+                            <x-view-button :title="'Upline payment '.$payment->transaction_id" :link="$payment->screenshot ? asset('storage/'.$payment->screenshot) : null" link-label="Open screenshot" :fields="[
+                                'Upline' => $payment->referral_number,
+                                'Transaction ID' => $payment->transaction_id,
+                                'Amount' => '₹'.number_format($payment->amount, 2),
+                                'Status' => ucfirst((string) ($payment->status ?? 'pending')),
+                                'Account holder' => $payment->account_holder_name,
+                                'Account number' => $payment->account_number,
+                                'IFSC' => $payment->ifsc_code,
+                                'Bank' => $payment->bank_name,
+                                'Date' => $payment->created_at->format('d M Y, h:i A'),
+                            ]" />
+                        </td>
                     </tr>
                     @endif
                 @empty
                     <tr>
-                        <td colspan="7" class="text-muted text-center py-4">No upline payment history found.</td>
+                        <td colspan="8" class="text-muted text-center py-4">No upline payment history found.</td>
                     </tr>
                 @endforelse
             </tbody>

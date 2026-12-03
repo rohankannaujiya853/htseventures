@@ -57,7 +57,7 @@
 @section('title', 'Level Team')
 
 @section('content')
-<div class="container mt-4">
+<div class="container p-0 mt-4">
     <!-- 🔰 Header -->
     <div class="mb-4 text-center">
         <h2 class="text-primary fw-bold display-8">

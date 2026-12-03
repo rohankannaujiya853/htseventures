@@ -22,6 +22,7 @@ class Epin extends Model
            'user_id',
         //    'total_pin',
            'memberId',
+           'TransferID',
            'used_member_details',
            'login_member_details',
            'date_of_use',

@@ -2,7 +2,7 @@
 @section('title', 'Edit Member Details')
 
 @section('content')
-<div class="container py-5">
+<div class="container p-0 py-5">
     <div class="row justify-content-center">
         <div class="col-lg-10">
 
@@ -12,6 +12,16 @@
                 </h2>
                 <hr class="w-25 mx-auto border-primary">
             </div>
+
+            @if($errors->any())
+                <div class="alert alert-danger">
+                    <ul class="mb-0">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
             <div class="card shadow-lg border-0 rounded-4">
                 <div class="card-body p-4">

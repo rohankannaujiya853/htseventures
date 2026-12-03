@@ -1,0 +1,87 @@
+/* Global mobile responsiveness — HTSE */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.page-wrapper.bg-image,
+.bg-image {
+  padding: 16px !important;
+  background-attachment: scroll !important;
+}
+
+.table-responsive {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+img, video, iframe, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.d-flex.justify-content-between {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .page-wrapper.bg-image,
+  .bg-image {
+    padding: 10px !important;
+  }
+
+  .container,
+  .container-fluid {
+    max-width: 100% !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .card,
+  .form-container,
+  .shadow,
+  .shadow-sm {
+    max-width: 100%;
+  }
+
+  h1, .h1 { font-size: 1.45rem !important; }
+  h2, .h2 { font-size: 1.25rem !important; }
+  h3, .h3 { font-size: 1.1rem !important; }
+
+  .btn {
+    white-space: normal;
+  }
+
+  .table th,
+  .table td {
+    white-space: nowrap;
+    font-size: 13px;
+    vertical-align: middle;
+  }
+
+  /* Stack common two-column bootstrap rows more tightly */
+  .row > [class*="col-"] {
+    margin-bottom: 0.75rem;
+  }
+
+  .modal-dialog {
+    margin: 0.5rem;
+    max-width: calc(100% - 1rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .page-wrapper.bg-image,
+  .bg-image {
+    padding: 8px !important;
+  }
+
+  input.form-control,
+  select.form-control,
+  textarea.form-control {
+    font-size: 16px !important; /* prevent iOS zoom */
+  }
+}

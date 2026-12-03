@@ -2,9 +2,9 @@
 @section('title', 'Send PINs')
 
 @section('content')
-<div class="container mt-4" id="sendPinForm">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="text-primary m-0">🧾 Send E-PIN to: <strong>{{ $request->member_id }}</strong></h2>
+<div class="container p-0 mt-4" id="sendPinForm">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap" style="gap:10px;">
+        <h2 class="text-primary m-0" style="font-size:clamp(1rem,4vw,1.5rem);">🧾 Send E-PIN to: <strong>{{ $request->member_id }}</strong></h2>
         <a href="{{ route('admin.pin.history', $request->id) }}" class="btn btn-warning btn-sm">
             📜 View History
         </a>

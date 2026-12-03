@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\PinRequest;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Epin;
 
@@ -16,200 +17,63 @@ class PinRequestController extends Controller
         return view('pin_request.pin_request_form');
     }
 
-//     public function store(Request $request)
-// {
-//     $request->validate([
-//         'member_id' => 'required',
-//         'quantity' => 'required|integer|min:1',
-//     ]);
+    public function store(Request $request)
+    {
+        $request->validate([
+            'member_id' => 'required',
+            'name' => 'required|string|max:255',
+            'quantity' => 'required|integer|min:1',
+            'amount' => 'nullable|numeric',
+            'transaction_id' => 'nullable|string|max:255',
+            'screenshot' => 'nullable|image|mimes:jpg,jpeg,png|max:2048', // ✅ This was missing
+            'message' => 'nullable|string|max:1000',
+        ]);
 
-//     // Save to DB (example)
-//     \App\Models\PinRequest::create([
-//         'member_id' => $request->member_id,
-//         'name' => $request->name,
-//         'quantity' => $request->quantity,
-//         'message' => $request->message,
-//     ]);
+        $filePath = null;
 
-//     return redirect()->back()->with('success', 'PIN request submitted successfully!');
-// }
+        if ($request->hasFile('screenshot')) {
+            $file = $request->file('screenshot');
+            $fileName = time() . '_' . $file->getClientOriginalName();
 
-// public function store(Request $request)
-// {
-//     $request->validate([
-//         'member_id' => 'required',
-//         'quantity' => 'required|integer|min:1',
-//         'amount' => 'nullable|numeric',
-//         'transaction_id' => 'nullable|string|max:255',
-//         'screenshot' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-//     ]);
+            // ✅ Save in storage/app/public/screenshots
+            $file->storeAs('public/screenshots', $fileName);
 
-//    $fileName = null;
+            // ✅ Store relative path in DB
+            $filePath = 'screenshots/' . $fileName;
+        }
 
-//     if ($request->hasFile('screenshot')) {
-//         $file = $request->file('screenshot');
-//         $fileName = time() . '_' . $file->getClientOriginalName();
+        PinRequest::create([
+            'member_id'      => $request->member_id,
+            'name'           => $request->name,
+            'quantity'       => $request->quantity,
+            'amount'         => $request->amount,
+            'transaction_id' => $request->transaction_id,
+            'screenshot'     => $filePath, // ✅ relative path
+            'message'        => $request->message,
+            'status'         => 'pending',
+        ]);
 
-//         // ✅ Save file in storage/app/public/screenshots
-//         $file->storeAs('public/screenshots', $fileName);
-//     }
-
-//     PinRequest::create([
-//         'member_id' => $request->member_id,
-//         'name' => $request->name,
-//         'quantity' => $request->quantity,
-//         'amount' => $request->amount,
-//         'transaction_id' => $request->transaction_id,
-//         'screenshot' => $fileName,
-//         'message' => $request->message,
-//         'status' => 'pending',
-//     ]);
-
-//     return redirect()->back()->with('success', 'PIN request submitted successfully!');
-// }
-
-
-
-
-// public function store(Request $request)
-// {
-//     // return $request->all();
-//     $request->validate([
-//         'member_id' => 'required',
-//         'name' => 'required|string|max:255',
-//         'quantity' => 'required|integer|min:1',
-//         'amount' => 'nullable|numeric',
-//         'transaction_id' => 'nullable|string|max:255',
-        
-//         'message' => 'nullable|string|max:1000',
-//     ]);
-
-//     $filePath = null;
-
-  
-
-//     if ($request->hasFile('screenshot')) {
-//         $file = $request->file('screenshot');
-//         $fileName = time() . '_' . $file->getClientOriginalName();
-
-//         // ✅ Save to storage/app/public/screenshots and keep full relative path
-//         $filePath = 'screenshots/' . $fileName;
-//         $file->storeAs('public/screenshots', $fileName);
-//     }
-//     //   dd($filePath);
-
-//     PinRequest::create([
-//         'member_id'      => $request->member_id,
-//         'name'           => $request->name,
-//         'quantity'       => $request->quantity,
-//         'amount'         => $request->amount,
-//         'transaction_id' => $request->transaction_id,
-//         'screenshot'     => $filePath,  // ✅ folder ke sath path store
-//         'message'        => $request->message,
-//         'status'         => 'pending',
-//     ]);
-
-//     return redirect()->back()->with('success', 'PIN request submitted successfully!');
-// }
-
-
-public function store(Request $request)
-{
-    $request->validate([
-        'member_id' => 'required',
-        'name' => 'required|string|max:255',
-        'quantity' => 'required|integer|min:1',
-        'amount' => 'nullable|numeric',
-        'transaction_id' => 'nullable|string|max:255',
-        'screenshot' => 'nullable|image|mimes:jpg,jpeg,png|max:2048', // ✅ This was missing
-        'message' => 'nullable|string|max:1000',
-    ]);
-
-    $filePath = null;
-
-    if ($request->hasFile('screenshot')) {
-        $file = $request->file('screenshot');
-        $fileName = time() . '_' . $file->getClientOriginalName();
-
-        // ✅ Save in storage/app/public/screenshots
-        $file->storeAs('public/screenshots', $fileName);
-
-        // ✅ Store relative path in DB
-        $filePath = 'screenshots/' . $fileName;
+        return redirect()->route('pin.transaction.index')->with('success', 'PIN request submitted successfully!');
     }
 
-    PinRequest::create([
-        'member_id'      => $request->member_id,
-        'name'           => $request->name,
-        'quantity'       => $request->quantity,
-        'amount'         => $request->amount,
-        'transaction_id' => $request->transaction_id,
-        'screenshot'     => $filePath, // ✅ relative path
-        'message'        => $request->message,
-        'status'         => 'pending',
-    ]);
 
-    return redirect()->back()->with('success', 'PIN request submitted successfully!');
-}
+    public function index()
+    {
+        // ✅ Get all requests, including 'pending' and 'sent'
+        $requests = PinRequest::orderBy('created_at', 'desc')->get();
+        return view('admin.pin_request_list', compact('requests'));
+    }
 
-
-// public function store(Request $request)
-// {
-//     $request->validate([
-//         'member_id'      => 'required',
-//         'name'           => 'required|string|max:255',
-//         'quantity'       => 'required|integer|min:1',
-//         'amount'         => 'nullable|numeric',
-//         'transaction_id' => 'nullable|string|max:255',
-//         'screenshot'     => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-//         'message'        => 'nullable|string|max:1000',
-//     ]);
-
-//     $fileName = null;
-
-//     if ($request->hasFile('screenshot')) {
-//         $file = $request->file('screenshot');
-
-//         // ✅ Remove space from filename
-//         $fileName = time() . '_' . str_replace(' ', '_', $file->getClientOriginalName());
-
-//         // ✅ Store in storage/app/public/screenshots
-//         $file->storeAs('public/screenshots', $fileName);
-//     }
-
-//     PinRequest::create([
-//         'member_id'      => $request->member_id,
-//         'name'           => $request->name,
-//         'quantity'       => $request->quantity,
-//         'amount'         => $request->amount,
-//         'transaction_id' => $request->transaction_id,
-//         'screenshot'     => $fileName,  // ✅ Sirf filename store kar rahe
-//         'message'        => $request->message,
-//         'status'         => 'pending',
-//     ]);
-
-//     return redirect()->back()->with('success', 'PIN request submitted successfully!');
-// }
+    // Show form to send PIN
+    public function showSendForm($id)
+    {
+        $request = PinRequest::findOrFail($id);
+        return view('admin.pin_send_form', compact('request'));
+    }
 
 
-public function index()
-{
-    // ✅ Get all requests, including 'pending' and 'sent'
-    $requests = PinRequest::orderBy('created_at', 'desc')->get();
 
-    return view('admin.pin_request_list', compact('requests'));
-}
-
-// Show form to send PIN
-public function showSendForm($id)
-{
-    $request = PinRequest::findOrFail($id);
-    return view('admin.pin_send_form', compact('request'));
-}
-
-//recive pin
-
-  public function myReceivedPins()
+    public function myReceivedPins()
     {
         $userId = Auth::user()->memberId;
 
@@ -220,26 +84,139 @@ public function showSendForm($id)
 
 
 
-// View History
-public function history()
-{
-    $pins = Epin::whereNotNull('user_id')->orderBy('created_at', 'desc')->get();
-    return view('admin.pin_send_history', compact('pins'));
-}
 
-public function reject($id)
-{
-    $request = PinRequest::findOrFail($id);
 
-    if ($request->status !== 'pending') {
-        return redirect()->back()->with('error', 'This request has already been processed.');
+    public function history()
+    {
+        $pins = Epin::whereNotNull('user_id')->orderBy('created_at', 'desc')->get();
+        return view('admin.pin_send_history', compact('pins'));
     }
 
-    $request->status = 'rejected';
-    $request->save();
+    public function reject($id)
+    {
+        $request = PinRequest::findOrFail($id);
 
-    return redirect()->back()->with('success', 'PIN request rejected successfully.');
-}
+        if ($request->status !== 'pending') {
+            return redirect()->back()->with('error', 'This request has already been processed.');
+        }
 
+        $request->status = 'rejected';
+        $request->save();
+
+        return redirect()->back()->with('success', 'PIN request rejected successfully.');
+    }
+    // public function accept($id)
+    // {
+    //     return 'hello ';
+    //     $request = PinRequest::findOrFail($id);
+
+    //     // Check if already processed
+    //     if ($request->status !== 'pending') {
+    //         return redirect()->back()->with('error', 'This request has already been processed.');
+    //     }
+
+    //     // ✅ Approve request
+    //     $request->status = 'approved';
+    //     $request->save();
+
+    //     return redirect()->back()->with('success', 'PIN request approved successfully.');
+    // }
+
+
+
+    // public function accept($id)
+    // {
+    //     // 1. Request find karo
+    //     $setRequest = PinRequest::findOrFail($id);
+
+    //     // 2. Status update karo
+    //     $setRequest->status = 'approved';
+    //     $setRequest->save();
+
+    //     // 3. User ko find karo using memberId
+    //     $user = User::where('memberId', $setRequest->member_id)->first();
+
+    //     if ($user) {
+    //         // 4. Quantity add kar do
+    //         $user->quantity += $setRequest->quantity;
+    //         $user->save();
+    //     }
+
+    //     return redirect()->back()->with('success', 'Request approved and quantity updated successfully.');
+    // }
+
+
+
+
+    public function accept($id)
+    {
+        $setRequest = PinRequest::findOrFail($id);
+
+        if ($setRequest->status === 'approved') {
+            return redirect()->back()->with('info', 'Request already approved.');
+        }
+
+        $setRequest->status = 'approved';
+        $setRequest->save();
+
+        $user = User::where('memberId', $setRequest->member_id)->first();
+        if ($user) {
+            $user->quantity = ($user->quantity ?? 0) + $setRequest->quantity;
+            $user->save();
+        }
+
+        return redirect()->back()->with('success', 'Request approved and quantity updated successfully.');
+    }
+
+    public function sendPins(Request $request, $id)
+    {
+        $pinRequest = PinRequest::findOrFail($id);
+        $user = User::where('memberId', $pinRequest->member_id)->first();
+
+        if (!$user) {
+            return back()->with('error', 'Member not found.');
+        }
+
+        $request->validate([
+            'epins' => 'required|string',
+        ]);
+
+        $codes = collect(preg_split('/\r\n|\r|\n/', $request->epins))
+            ->map(fn ($code) => strtoupper(trim($code)))
+            ->filter()
+            ->unique()
+            ->values();
+
+        if ($codes->isEmpty()) {
+            return back()->with('error', 'Please enter at least one PIN.');
+        }
+
+        $created = 0;
+        foreach ($codes as $code) {
+            if (Epin::where('epin_number', $code)->exists()) {
+                continue;
+            }
+
+            Epin::create([
+                'epin_number' => $code,
+                'price' => 20,
+                'status' => 'un-used',
+                'user_id' => $user->memberId,
+                'memberId' => $user->memberId,
+            ]);
+            $created++;
+        }
+
+        if ($pinRequest->status !== 'approved') {
+            $pinRequest->status = 'approved';
+            $pinRequest->save();
+        }
+
+        $user->quantity = ($user->quantity ?? 0) + $created;
+        $user->save();
+
+        return redirect()->route('admin.pin.request.list')
+            ->with('success', $created . ' PIN(s) sent to ' . $user->memberId . '.');
+    }
 
 }

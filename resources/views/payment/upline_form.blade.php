@@ -1,7 +1,7 @@
 @extends('master.layout')
 @section('title', 'Upline Payment')
 @section('content')
-<div class="container py-5">
+<div class="container p-0 py-5">
     <div class="row justify-content-center">
         <div class="col-lg-10">
 
@@ -19,47 +19,6 @@
                     @if(session('error'))
                         <div class="alert alert-danger">{{ session('error') }}</div>
                     @endif
-
-                    {{--  <form action="{{ route('upline.payment.store') }}" method="POST" enctype="multipart/form-data">
-                        @csrf
-
-                        <div class="row g-4">
-                            <div class="col-md-6">
-                                <label class="form-label">Member ID</label>
-                                <input type="text" name="memberId" value="{{ $user->memberId }}" class="form-control" readonly>
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label">Upline ID</label>
-                                <input type="text" name="uplineId" value="{{ $user->upline ?? 'N/A' }}" class="form-control" readonly>
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label">Upline UPI</label>
-                                <input type="text" class="form-control" value="{{ $upline->upi ?? 'N/A' }}" readonly>
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label">Transaction ID</label>
-                                <input type="text" name="transaction_id" class="form-control" required>
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label">Amount</label>
-                                <input type="number" name="amount" class="form-control" required>
-                            </div>
-
-                            <div class="col-md-12">
-                                <label class="form-label">Upload Screenshot</label>
-                                <input type="file" name="screenshot" class="form-control" required>
-                            </div>
-
-                            <div class="text-center mt-4">
-                                <button type="submit" class="btn btn-success px-5 rounded-pill">Submit Upline Payment</button>
-                            </div>
-                        </div>
-                    </form>  --}}
-
                      <form action="{{ route('upline.payment.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
@@ -92,25 +51,25 @@
                             <!-- ✅ Account Holder Name -->
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold"><i class="fas fa-user me-1"></i> Account Holder</label>
-                                <input type="text" class="form-control shadow-sm" value="{{ $kyc->account_holder_name ?? 'N/A' }}" readonly>
+                                <input type="text" class="form-control shadow-sm" value="{{ optional($kyc)->account_holder_name ?? 'N/A' }}" readonly>
                             </div>
 
                             <!-- ✅ Account Number -->
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold"><i class="fas fa-hashtag me-1"></i> Account Number</label>
-                                <input type="text" class="form-control shadow-sm" value="{{ $kyc->account_number ?? 'N/A' }}" readonly>
+                                <input type="text" class="form-control shadow-sm" value="{{ optional($kyc)->account_number ?? 'N/A' }}" readonly>
                             </div>
 
                             <!-- ✅ IFSC Code -->
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold"><i class="fas fa-code me-1"></i> IFSC Code</label>
-                                <input type="text" class="form-control shadow-sm" value="{{ $kyc->ifsc_code ?? 'N/A' }}" readonly>
+                                <input type="text" class="form-control shadow-sm" value="{{ optional($kyc)->ifsc_code ?? 'N/A' }}" readonly>
                             </div>
 
                             <!-- ✅ Bank Name -->
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold"><i class="fas fa-bank me-1"></i> Bank Name</label>
-                                <input type="text" class="form-control shadow-sm" value="{{ $kyc->bank_name ?? 'N/A' }}" readonly>
+                                <input type="text" class="form-control shadow-sm" value="{{ optional($kyc)->bank_name ?? 'N/A' }}" readonly>
                             </div>
 
                             <!-- ✅ Transaction ID -->

@@ -7,15 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class LevelIncome extends Model
 {
-    use HasFactory;
+
+     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'level', 'members', 'amount', 'received', 'upgrade',
-        'sponsor', 'profit', 'rank'
+        'level',
+        'members',
+        'referral_bonus',
+        'perform_bonus',
+        'scholar_bonus',
+        'magic_bonus',
+        'sister_spot_bonus',
+        'repurchase_income',
+        'medical_fund_bonus',
     ];
-
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
 }

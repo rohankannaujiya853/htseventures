@@ -14,23 +14,30 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'backup_password',
         'SponsorId',
         'SponsorIdname',
+        'IntroducerId',
         'country',
+        'package',
+        'category_name', // ✅ Add this line
         'phone',
         'upi',
-        'epin',
+        // 'epin',
         'memberId',
         'side',
         'upline',
         'amount',
         'Lcount',
         'Rcount',
-         'role', // ✅ Add this line
+        'role',
+        'status',
+        'quantity',
     ];
 
     protected $hidden = [
         'password',
+        'backup_password',
         'remember_token',
     ];
 
@@ -46,9 +53,35 @@ class User extends Authenticatable
     }
 
 
-    // ✅ Yeh method add karo
     public function kyc()
     {
         return $this->hasOne(Kyc::class, 'user_id');
+    }
+
+    public function scopePendingKyc($query)
+    {
+        return $query->where('role', 'member')->whereDoesntHave('kyc', function ($kyc) {
+            $kyc->complete();
+        });
+    }
+
+    public function wallet()
+    {
+        return $this->hasOne(Wallet::class);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isMember(): bool
+    {
+        return $this->role === 'member';
+    }
+
+    public function sponsorMemberId(): ?string
+    {
+        return $this->SponsorId ?: null;
     }
 }

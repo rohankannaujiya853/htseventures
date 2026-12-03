@@ -2,7 +2,7 @@
 @section('title', 'Level {{ $level }} Members')
 
 @section('content')
-<div class="container mt-4">
+<div class="container p-0 mt-4">
     <!-- 🔰 Header -->
     <div class="mb-4 text-center">
         <h2 class="text-primary fw-bold display-8">
@@ -26,6 +26,7 @@
                     <th>Email</th>
                     <th>Phone</th>
                     <th>Status</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody class="text-center">
@@ -41,10 +42,11 @@
                             {{ ucfirst($member->status) }}
                         </span>
                     </td>
+                    <td><x-member-view :member="$member" /></td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="6" class="text-muted py-4">🚫 No members found at this level.</td>
+                    <td colspan="7" class="text-muted py-4">No members found at this level.</td>
                 </tr>
                 @endforelse
             </tbody>

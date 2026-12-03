@@ -14,7 +14,10 @@ class CreatePinRequestsTable extends Migration
             $table->string('name')->nullable();
             $table->integer('quantity');
             $table->text('message')->nullable();
-            $table->string('status')->default('pending'); // pending, approved, rejected
+            $table->string('status')->default('pending');
+              $table->string('transaction_id')->nullable();
+            $table->string('screenshot')->nullable();
+            $table->decimal('amount', 10, 2)->nullable();
             $table->timestamps();
         });
     }
