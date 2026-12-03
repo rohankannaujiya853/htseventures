@@ -81,9 +81,13 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 20V8l8-4 8 4v12" stroke="currentColor" stroke-width="1.8"/><path d="M9 20v-6h6v6" stroke="currentColor" stroke-width="1.8"/></svg>
                 My Branch
             </a>
-            <a class="{{ request()->routeIs('donations.*') ? 'is-active' : '' }}" href="{{ route('donations.index') }}">
+            <a class="{{ request()->routeIs('donations.index') ? 'is-active' : '' }}" href="{{ route('donations.index') }}">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21V8M7 12h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 4h12v4H6V4Z" stroke="currentColor" stroke-width="1.8"/></svg>
                 Funds
+            </a>
+            <a class="{{ request()->routeIs('donations.create') ? 'is-active' : '' }}" href="{{ route('donations.create') }}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.8"/></svg>
+                Donate
             </a>
 
             <div class="hx-group {{ request()->routeIs('repurchase.*') ? 'open' : '' }}">

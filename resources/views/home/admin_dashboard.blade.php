@@ -207,6 +207,7 @@
             <section class="hx-card hx-quick">
                 <div class="hx-card-head"><h3>Quick Actions</h3></div>
                 <div class="hx-actions">
+                    <a href="{{ route('donations.create') }}">Donate</a>
                     <a href="{{ route('register.show') }}">Add Student</a>
                     <a href="{{ route('exam-question.create') }}">Create Exam</a>
                     <a href="{{ route('admin.pin.request.list') }}">Manage Sets</a>

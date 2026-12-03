@@ -126,6 +126,7 @@
             <h3>Quick actions</h3>
         </div>
         <div class="hx-actions">
+            <a href="{{ route('donations.create') }}">Donate</a>
             <a href="{{ route('payment.form') }}">Submit payment</a>
             <a href="{{ route('kyc.index') }}">KYC</a>
             <a href="{{ route('fetchMemberName') }}">Buy a set</a>
@@ -135,7 +136,6 @@
                 <a href="{{ route('marriage.index') }}">Plan benefits</a>
             @else
                 <a href="{{ route('repurchase.my') }}">Repurchases</a>
-                <a href="{{ route('donations.create') }}">Donate</a>
             @endif
         </div>
     </div>
