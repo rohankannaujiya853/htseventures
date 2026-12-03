@@ -6,16 +6,22 @@
     $style = $style ?? 'max-width:180px;width:100%;height:auto;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.1);object-fit:contain;';
 
     if ($type === 'donate') {
-        $publicFile = public_path('assets/donate-army-qr-code.jpeg');
-        $assetUrl = asset('assets/donate-army-qr-code.jpeg');
+        $relative = 'assets/donate-army-qr-code.jpeg';
         $b64File = resource_path('qr/donate-army.b64');
         $mime = 'image/jpeg';
     } else {
-        $publicFile = public_path('assets/main-account-qr-code.jpg');
-        $assetUrl = asset('assets/main-account-qr-code.jpg');
+        $relative = 'assets/main-account-qr-code.png';
         $b64File = resource_path('qr/main-account.b64');
-        $mime = 'image/jpeg';
+        $mime = 'image/png';
     }
+
+    $publicFile = public_path($relative);
+    $docRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '';
+    $publicDir = realpath(public_path()) ?: '';
+    $webPath = ($docRoot !== '' && $publicDir !== '' && $docRoot !== $publicDir)
+        ? 'public/'.$relative
+        : $relative;
+    $assetUrl = asset($webPath);
 
     if (is_file($publicFile)) {
         $src = $assetUrl . '?v=' . @filemtime($publicFile);
