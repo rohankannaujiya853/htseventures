@@ -10,15 +10,20 @@
             --army-brown: #7e5c48;
         }
 
-        .page-header {
-            background: linear-gradient(135deg, var(--army-dark), var(--army-green));
-            color: white;
-            padding: 1.5rem 0;
-            border-radius:  15px;
-            margin-bottom: 2rem;
-            text-align: center;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        }
+        .fund-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
+        .fund-card { display: block; text-decoration: none; border-radius: 18px; padding: 14px 16px; color: #111; box-shadow: 0 10px 22px rgba(20,40,80,.08); min-height: 132px; }
+        .fund-card b { display: block; font-size: 26px; line-height: 1.1; margin: 6px 0 2px; color: #111; }
+        .fund-card span, .fund-card small, .fund-card strong { color: #111; }
+        .fund-card strong { font-size: 13px; }
+        .fund-card small { display: block; font-weight: 600; }
+        .fund-card em { display: inline-block; margin-top: 8px; font-style: normal; font-weight: 800; font-size: 12px; color: #111; }
+        .fund-card:nth-child(1) { background: linear-gradient(145deg, #dcfce7, #f0fdf4); }
+        .fund-card:nth-child(2) { background: linear-gradient(145deg, #ffedd5, #fff7ed); }
+        .fund-card:nth-child(3) { background: linear-gradient(145deg, #ede9fe, #f5f3ff); }
+        .fund-card:nth-child(4) { background: linear-gradient(145deg, #dbeafe, #eff6ff); }
+        .fund-card:hover { transform: translateY(-2px); }
+        @media (max-width: 900px) { .fund-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .fund-grid { grid-template-columns: 1fr; } }
 
         .history-container {
             background-color: white;
@@ -84,12 +89,19 @@
         }
     </style>
 
-    <header class="page-header mt-4">
-        <div class="container">
-            <h1 class="mb-0"><i class="fas fa-history me-2"></i>Donation History</h1>
-            <p class="lead mb-0">Track your contributions to the Army Fund</p>
-        </div>
-    </header>
+    <h1>Funds</h1>
+    <div class="fund-grid">
+        @foreach($funds as $fund)
+            <a class="fund-card" href="{{ $fund['url'] }}">
+                <strong>{{ $fund['title'] }}</strong>
+                <b>{{ $fund['value'] }}</b>
+                <small>{{ $fund['text'] }}</small>
+                <small>{{ $fund['note'] }}</small>
+                <em>{{ $fund['action'] }}</em>
+            </a>
+        @endforeach
+    </div>
+    <h2>Army donation slips</h2>
 
     <div class="container px-0">
         {{-- ✅ Success Message --}}

@@ -127,7 +127,7 @@
             </a>
             <a class="{{ request()->routeIs('donations.*') ? 'is-active' : '' }}" href="{{ route('donations.index') }}">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21V8M7 12h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 4h12v4H6V4Z" stroke="currentColor" stroke-width="1.8"/></svg>
-                Army Donation
+                Funds
             </a>
 
             <div class="hx-label">Extra</div>
